@@ -14,11 +14,6 @@ Relays are needed to turn on power to instruments, modem, and main power. Both m
 > ### NC relays:
 > Using relay boards with 2 relays which are configured as NC and take 5v inputs. These relays are driven by DAQ board (Layer 3).
 
-Motor Controller reset.
-
-The motor controller is reset by a pin pulled to ground. This could be done with a NO relay or GPIO.
-
-https://www.pishop.us/product/serial-hat-rs232/
 ## Serial:
 > ### Serial Console:
 > Serial console is implemented with a serial plate. Existing systems use a LinkSprite RS232 shield that does not seem to still be available.  Consider [https://www.pishop.us/product/serial-hat-rs232/](https://www.pishop.us/product/serial-hat-rs232/) or similar. This device shows up as /dev/USB0.
@@ -27,39 +22,24 @@ https://www.pishop.us/product/serial-hat-rs232/
 ## USB:
 The USB system is based on the [Plugable Technologies USB 2.0 7-PORT HUB](https://plugable.com/products/usb2-hub-ag7/). The Hub provides power to the RPi through a micro-USB port.
 
-RPi onboard USB ports:
+> ### RPi onboard USB ports:
+> * USB Hub
+> ### USB Hub ports:
+> * RPi power
+> * Serial expansion module
+> * LCD screen
+> * Tension Monitor
+> * Power Monitor (external USB connector)
+> * Keyboard/Mouse when necessary
 
-USB Hub
-
-Serial expansion module
-
-USB Hub ports:
-
-RPi power
-
-Keyboard/Mouse when necessary
-
-Tension Monitor
-
-Power Monitor
-
-RTC:
+## RTC:
 The RPi3 does not have a RTC, but can get time through the network or the GPS. Based on [this post](https://www.lammertbies.nl/comm/info/GPS-time.html), to configure ntpd to set the clock based on gpsd add the following to /etc/ntp.conf:
 
-NEEDS TO BE TESTED.
-
-# Read the rough GPS time from device 127.127.28.0
-
-# Read the accurate PPS time from device 127.127.28.1
-
-server 127.127.28.0 minpoll 4 maxpoll 4
-
-fudge 127.127.28.0 time1 0.535 refid GPS
-
-server 127.127.28.1 minpoll 4 maxpoll 4 prefer
-
-fudge 127.127.28.1 refid PPS
+    `# Read the rough GPS time from device 127.127.28.0`
+    `# Read the accurate PPS time from device 127.127.28.1`
+    `server 127.127.28.0 minpoll 4 maxpoll 4`
+    `fudge 127.127.28.0 time1 0.535 refid GPS`
+    `server 127.127.28.1 minpoll 4 maxpoll 4 prefer`
+    `fudge 127.127.28.1 refid PPS`
 
 Note that "fudge" is an actual ntpd command.
-
-Overview of RPi IO pins:
