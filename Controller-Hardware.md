@@ -18,16 +18,13 @@ Motor Controller reset.
 
 The motor controller is reset by a pin pulled to ground. This could be done with a NO relay or GPIO.
 
-Serial:
-Serial Console:
-
-Serial console is implemented with a serial plate. Have ordered a [LinkSprite RS232 shield](http://linksprite.com/wiki/index.php5?title=RS232/GPIO_Shield_for_Raspberry_Pi_V3.0). This device shows up as /dev/USB0
-
-Serial Instruments:
-
-Serial instruments will be hooked up through the [USBgear USB2-8COMi-TB](http://www.usbgear.com/USB2-8COMi-TB.html) eight port USB to serial expansion module. This has been initially tested and seems to provide /dev/ttyUSB1-8.
-
-USB:
+https://www.pishop.us/product/serial-hat-rs232/
+## Serial:
+> ### Serial Console:
+> Serial console is implemented with a serial plate. Existing systems use a LinkSprite RS232 shield that does not seem to still be available.  Consider [https://www.pishop.us/product/serial-hat-rs232/](https://www.pishop.us/product/serial-hat-rs232/) or similar. This device shows up as /dev/USB0.
+> ### Serial Instruments:
+> Serial instruments are hooked up through the [USBgear USB2-8COMi-TB](http://www.usbgear.com/USB2-8COMi-TB.html) eight port USB to serial expansion module. This creates /dev/ttyUSB1-8.
+## USB:
 The USB system is based on the [Plugable Technologies USB 2.0 7-PORT HUB](https://plugable.com/products/usb2-hub-ag7/). The Hub provides power to the RPi through a micro-USB port.
 
 RPi onboard USB ports:
