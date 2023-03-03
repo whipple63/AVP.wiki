@@ -57,3 +57,24 @@ We have chosen bulkheads from Souriau in 3, 4 and 6 (two genders) pins.
 |  USB 2           |  USB |   |  Bulgin PX0848/A   |  PX0711 cap or PX0852 flash drive cover   |  For connecting memory stick, etc   |
 |  USB 3*          |  USB |   |  Bulgin PX0848/A   |  PX0711 cap or PX0852 flash drive cover |   |
 |  Ethernet *      |  Ethernet |   |  Bulgin PX0833 |  PX0711 cap or  |  Connecting networked devices. |
+\* Not on older boxes
+
+### Bulkhead Pin outs & color:
+| Function       | Bulkhead Type      | 
+| ---            | ---                |
+| Power          | 3 conductor Female |
+| Motor          | 3 conductor Male   |
+| Sensor         | 4 Conductor Female |
+| Serial Console | 4 Conductor Male   |
+| RS232          | 6 Conductor Female |
+| RS422          | 6 Conductor Male   |
+
+Note that B and D are shorted when serial console loop back plug is in place. When external cord is used, pin 4 is not used.
+
+#### Inside the box:
+* Digital Outputs are blue 22ga
+* Analog Inputs are yellow 24ga
+* Secondary Digital Inputs are blue 24 or grey 22
+
+Note that the wire colors and sizes in factory supplied slip ring connectors and assembled connectors differs.
+
