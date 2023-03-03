@@ -32,14 +32,28 @@ The USB system is based on the [Plugable Technologies USB 2.0 7-PORT HUB](https:
 > * Power Monitor (external USB connector)
 > * Keyboard/Mouse when necessary
 
-## RTC:
-The RPi3 does not have a RTC, but can get time through the network or the GPS. Based on [this post](https://www.lammertbies.nl/comm/info/GPS-time.html), to configure ntpd to set the clock based on gpsd add the following to /etc/ntp.conf:
-```
-# Read the rough GPS time from device 127.127.28.0
-# Read the accurate PPS time from device 127.127.28.1
-server 127.127.28.0 minpoll 4 maxpoll 4
-fudge 127.127.28.0 time1 0.535 refid GPS
-server 127.127.28.1 minpoll 4 maxpoll 4 prefer
-fudge 127.127.28.1 refid PPS
-```
-Note that "fudge" is an actual ntpd command.
+## Bulkheads, Connectors & Pinouts
+We have chosen bulkheads from Souriau in 3, 4 and 6 (two genders) pins.
+|  Function        |  Conductors   |  Wire Size   |  Bulkhead PN   |  Plug   |  Notes |
+| ---              | ---           | ---          | ---            | ---     | ---    |
+|  Power           | 3 (2 + chassis ground) | 16        |  UTS7103P , RC16M23D28 x3 (sock)  |  UTS6JC103P, RM16M23D28 x3 (pin)   |  12 VDC (fused) and Ground.   |
+|  Motor Control   | 3 (2 + chassis ground) |  16 |  UTS7103P, RM16M23D28 x3 (pin) |  UTS7103S, RC16M23D28 x3 (sock) |   |
+|  Motor Encoder   |  4 |  22 |  UTS78E4P   |  UTS6JC8E4S |  +5VDC, gnd, Quadrature channel A, Quadrature Channel B to Motor Controller   |
+|  Top Switch      |  4 |  22 |  UTS78E4P | UTS6JC8E4S |  +12VDC. Gnd, NO ,NC to Motor controller   |
+|  GPS port        |  4   |  22   |  UTS78E4P,  UTS8DCG (cap)  | UTS6JC8E4S |  + 5 VDC. Gnd, TX, RX   |
+|  Current Sense   |  4 |  22 |  UTS78E4P |  UTS6JC8E4S |  +5VDC, Gnd, Current 1 (AI), Current 2 (AI)   |
+|  Console         |  4 |  22 |  UTS78E4S |  UTS6JC8E4P  |  Plug is internally wired and used as a cap  |
+|  Manual winch control |  4 |  22 |  UTS78E4P |  UTS6JC8E4S |  +5VDC, Gnd, Up, Down (DI)   |
+|  Sonde           |  6 (5 used)   |  22   |  UTS710E6S |  UTS6JC8E6P,   |  +12V Regulated, Ground, Rx, Tx, RS232 ground   |
+|  Wind            |  6 (5 used) |  22   |  UTS710E6S  |  UTS6JC8E6P  |  +12V Regulated, Ground, Rx, Tx , RS232 ground. |
+|  Depth           |  6 (4 used)   |  22   |  UTS710E6S  |  UTS6JC8E6P  |  +12V, Ground, Rx, RS232 ground |
+|  ISCO            |  6 (5 used) |  22 |  UTS710E6S , UTS10DCG (cap)  |  UTS6JC8E6P  |  +12V to switch relay, Ground, Rx, Tx, RS232 ground |
+|  LISST           |  6 (5 used) |  22 |  UTS710E6S , UTS10DCG (cap)  |  UTS6JC8E6P  |  +12V to switch relay, Ground, Rx, Tx, RS232 ground |
+|  Future RS232 device |  6   |  22   |  UTS710E6S  |  UTS6JC8E6P  |  +12V, +12Vreg, Ground, Rx, Tx, RS232 ground |
+|  ADCP            |  6 reverse polarity   |  ?? |  UTS710E6P,  UTS10DCG (cap)   |  UTS6JC8E6S  |  +24 - 48VDC, Ground, Rx+, Rx-, Tx+, Tx- (have one set)   |
+|  Communications Antenna | coax |  Type-N |  Pasternack PE9128  |  Citrus Cables NSPR100 18" N to SMA male R.A.    |  PE9090 N-Male to TNC female for adapting some small on hand antennas.  |
+|  Diversity Antenna |  coax |  Type-N |  Pasternack PE9128  |  Citrus Cables NSPR100 18" N to SMA male R.A.    |   |
+|  USB 1           |  USB   |   |  Bulgin PX0848/A  |  PX0711 cap or PX0852 flash drive cover |  For connecting camera, etc   |
+|  USB 2           |  USB |   |  Bulgin PX0848/A   |  PX0711 cap or PX0852 flash drive cover   |  For connecting memory stick, etc   |
+|  USB 3*          |  USB |   |  Bulgin PX0848/A   |  PX0711 cap or PX0852 flash drive cover |   |
+|  Ethernet *      |  Ethernet |   |  Bulgin PX0833 |  PX0711 cap or  |  Connecting networked devices. |
